@@ -12,6 +12,35 @@ For more information visit [https://steema.com/product/net_avalonia](https://ste
 ### Nuget package
 [Nuget: https://www.nuget.org/packages/Steema.TeeChart.NET.Avalonia](https://www.nuget.org/packages/Steema.TeeChart.NET.Avalonia)
 
+### Requirements
+
+The examples in this repository use **Avalonia 12**:
+
+- Avalonia 12.2.1 (`Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`)
+- Steema.TeeChart.NET.Avalonia 6.2026.11.11
+- .NET 8 or later. The examples target .NET 10, except AvaloniaMeteo, which targets .NET 8.
+
+### Examples
+
+| Folder | Description |
+|---|---|
+| [Avalonia/AvaloniaTest](Avalonia/AvaloniaTest) | Bar, ColorGrid, Surface and Candle series on tabbed pages |
+| [Avalonia/AvaloniaMeteo](Avalonia/AvaloniaMeteo) | Weather forecast app using the WeatherAPI.com service |
+| [Avalonia/RealtimeDash](Avalonia/RealtimeDash) | Real-time dashboard with charts and gauges |
+| [Avalonia/SurfaceSeries](Avalonia/SurfaceSeries) | Surface series created in code (MVVM with ReactiveUI) |
+| [Avalonia/TeeChart.Xaml.Avalonia Demo](Avalonia/TeeChart.Xaml.Avalonia%20Demo) | Charts defined in XAML with TeeChart.Xaml.Avalonia, including data binding |
+
+### Upgrading your project from Avalonia 11 to Avalonia 12
+
+These changes were needed to move the examples from Avalonia 11 to Avalonia 12:
+
+- **Packages:** update the Avalonia packages to 12.x and Steema.TeeChart.NET.Avalonia to the latest version.
+- **Developer Tools:** `Avalonia.Diagnostics` is not available for Avalonia 12. Use `AvaloniaUI.DiagnosticsSupport` and call `this.AttachDeveloperTools()` from `App.Initialize()`, not from the window.
+- **CheckBox events:** `Checked` and `Unchecked` were removed. Use `IsCheckedChanged`.
+- **Compiled bindings** are on by default. Add `x:DataType` to your views, or set `<AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>` in the project file to keep reflection bindings.
+- **ReactiveUI:** replace `Avalonia.ReactiveUI` with `ReactiveUI.Avalonia`, change `using Avalonia.ReactiveUI;` to `using ReactiveUI.Avalonia;`, and pass a builder callback: `.UseReactiveUI(_ => { })`.
+- **Other packages:** use their Avalonia 12 versions, for example `Avalonia.AvaloniaEdit` 12.0.0 and `MessageBox.Avalonia` 12.1.0.
+
 ### Useful pages
  
 - [License installation 'how-to' Guide](https://www.steema.com/docs/teechart/introdocs/teeavalonia.html)
