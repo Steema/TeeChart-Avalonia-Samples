@@ -18,9 +18,6 @@ namespace AvaloniaTest
         public MainWindow()
         {
             InitializeComponent();
-#if DEBUG
-            this.AttachDevTools();
-#endif
         }
 
         private void CheckBoxChanged(object sender, RoutedEventArgs e)

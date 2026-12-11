@@ -234,7 +234,7 @@
 					<ColumnDefinition Width="200" />
 					<ColumnDefinition />
 				</Grid.ColumnDefinitions>
-				<CheckBox Grid.Column="0" IsChecked="True" Unchecked="CheckBoxChanged"  Checked="CheckBoxChanged" HorizontalAlignment="Center"  VerticalAlignment="Top" Height="50" Width="120" Margin="0,88,0,0" >Toggle Datetime</CheckBox>
+				<CheckBox Grid.Column="0" IsChecked="True" IsCheckedChanged="CheckBoxChanged" HorizontalAlignment="Center"  VerticalAlignment="Top" Height="50" Width="120" Margin="0,88,0,0" >Toggle Datetime</CheckBox>
 			<teechart:TChart Grid.Column="1" Name="tChartCandle">
 				<teechart:TChart.Header>
                     <teechart:Title Text="Candle Series - datetime with weekends" />
