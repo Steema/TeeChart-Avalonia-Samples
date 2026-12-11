@@ -17,9 +17,6 @@ namespace XamlAvaloniaDemo
     public MainWindow()
     {
       InitializeComponent();
-#if DEBUG
-      this.AttachDevTools();
-#endif
 
       _codeEditor = this.FindControl<TextEditor>("CodeEditor");
       VisualStudioStyle(_codeEditor);
