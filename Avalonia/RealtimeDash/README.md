@@ -8,6 +8,21 @@ This is the dashboard created by the demo project:
 ![screenshot](https://www.steema.com/docs/gallery/charts/assets/charts/dashboard/DataHeatVisualiser_charts__avalonia.png ".NET 10 Dashboard on Avalonia")
 
 
+## Requirements
+
+- .NET 10 SDK (the project targets .NET 10)
+- Avalonia 12.2.1
+- Steema.TeeChart.NET.Avalonia 6.2026.11.11
+- MessageBox.Avalonia 12.1.0
+
+## Running the demo
+
+From the `RealtimeDash` folder:
+
+```
+dotnet run
+```
+
 ## References
 For more information visit [https://www.steema.com/product/net_avalonia](https://www.steema.com/product/net_avalonia)
 

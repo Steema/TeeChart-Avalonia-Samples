@@ -1,5 +1,20 @@
 # TeeChart for Avalonia Weather Forecast Demo
 
+### Requirements
+
+- .NET 8 SDK or later (the project targets .NET 8)
+- Avalonia 12.2.1
+- Steema.TeeChart.NET.Avalonia 6.2026.11.11
+- MessageBox.Avalonia 12.1.0
+
+### Running the demo
+
+From the `AvaloniaMeteo` folder:
+
+```
+dotnet run
+```
+
 ### WeatherAPI
 The demo uses the WeatherAPI.com API: https://www.weatherapi.com
 
