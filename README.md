@@ -7,7 +7,7 @@ For more information visit [https://steema.com/product/net_avalonia](https://ste
 
 <br>
 
-![screenshot](https://www.steema.com/uploads/products/composite.png "Chart Component for Avalonia")
+![screenshot](https://www.steema.com/uploads/products/composite.png "TeeChart Chart Component for Avalonia")
 
 ### Nuget package
 [Nuget: https://www.nuget.org/packages/Steema.TeeChart.NET.Avalonia](https://www.nuget.org/packages/Steema.TeeChart.NET.Avalonia)
@@ -67,10 +67,6 @@ Other companion products that can use common source code to extend your projects
 - [Nuget: https://www.nuget.org/packages/Steema.TeeChart.NET.MAUI/](https://www.nuget.org/packages/Steema.TeeChart.NET.MAUI)
 - [Examples on github](https://github.com/Steema/TeeChart-NET-Pro-Samples/tree/main/MAUI)
 
-#### TeeChart for Xamarin.Forms:
-- [Nuget: https://www.nuget.org/packages/Steema.TeeChart.NET.Xamarin.Forms/](https://www.nuget.org/packages/Steema.TeeChart.NET.Xamarin.Forms)
-- [Examples on github](https://github.com/Steema/TeeChart-NET-Pro-Samples/tree/main/Xamarin)
-
 
 ### Support and Feedback
 
@@ -79,7 +75,7 @@ If you want to ask questions, report a bug or submit a feature request, visit St
 ### About Steema
 
 Founded in 1996 and based in Girona, Catalonia (Spain). Steema Software SL is dedicated to the development of software component libraries for developers, chiefly charting/data-visualisation products.
-Steema’s component libraries are used by more than 22.000 organizations across 140 countries in a variety of many conventional and non-conventional sectors, including scientific, financial, business, industrial, sport & marketing.
+Steema’s component libraries are used by more than 24.000 organizations across 140 countries in a variety of many conventional and non-conventional sectors, including scientific, financial, business, industrial, sport & marketing.
 Software applications and services that use Steema’s components include desktop, server, web and mobile applications.<br>
 [https://www.steema.com/](https://www.steema.com/) - info@steema.com
 
