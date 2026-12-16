@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="BrowserCharts.Android/BrowserCharts.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="BrowserCharts.Browser/BrowserCharts.Browser.csproj" />
+  <Project Path="BrowserCharts.Desktop/BrowserCharts.Desktop.csproj" />
+  <Project Path="BrowserCharts.iOS/BrowserCharts.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="BrowserCharts/BrowserCharts.csproj" />
+</Solution>

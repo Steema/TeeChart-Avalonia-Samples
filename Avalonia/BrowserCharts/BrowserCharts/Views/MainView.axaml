@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BrowserCharts.ViewModels"
+             xmlns:teechart="clr-namespace:Steema.TeeChart.Avalonia;assembly=TeeChart.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BrowserCharts.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <DockPanel>
+    <TextBox DockPanel.Dock="Top" Text="{Binding Greeting}"
+             HorizontalAlignment="Center"/>
+
+<TabControl Name="tabControl1">
+        <TabItem Header="Surface Series">
+           <teechart:TChart Name="chart1" Grid.Row="1" Grid.ColumnSpan="3" Margin="128,0,26,0" />
+        </TabItem>		
+        <TabItem Header="Line and Area Series">
+           <teechart:TChart Name="chart2" Grid.Row="1" Grid.ColumnSpan="3" Margin="128,0,26,0" />
+        </TabItem>		
+        <TabItem Header="Sunburst Series">
+           <teechart:TChart Name="chart3" Grid.Row="1" Grid.ColumnSpan="3" Margin="128,0,26,0" />
+        </TabItem>		        
+    </TabControl>
+    </DockPanel>
+</UserControl>
