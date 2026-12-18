@@ -19,7 +19,13 @@
 
 <TabControl Name="tabControl1">
         <TabItem Header="Surface Series">
-           <teechart:TChart Name="chart1" Grid.Row="1" Grid.ColumnSpan="3" Margin="128,0,26,0" />
+           <DockPanel>
+             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="128,0,26,6">
+               <ToggleButton Name="liveButton" Content="Start live data" />
+               <TextBlock Name="liveText" VerticalAlignment="Center" />
+             </StackPanel>
+             <teechart:TChart Name="chart1" Margin="128,0,26,0" />
+           </DockPanel>
         </TabItem>		
         <TabItem Header="Line and Area Series">
            <teechart:TChart Name="chart2" Grid.Row="1" Grid.ColumnSpan="3" Margin="128,0,26,0" />

@@ -3,7 +3,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Steema.TeeChart.Styles;
 using System;
+using System.Diagnostics;
 using System.Drawing;
+using TeeChart.Xaml.Avalonia.Series;
 
 namespace BrowserCharts.Views;
 
@@ -11,12 +13,92 @@ public partial class MainView : UserControl
 {
   private Steema.TeeChart.Styles.Surface Surface1;
   private Steema.TeeChart.Styles.Sunburst SunBurst1;
+  private Steema.TeeChart.Tools.MarksTip marksTip1;
+
+  // Live data on the surface: every value changes before each repaint
+  private bool live, liveWaiting;
+  private double livePhase, liveMiddle, liveHeight;
+  private int liveRepaints;
+  private readonly Stopwatch liveClock = new Stopwatch();
   public MainView()
   {
     InitializeComponent();
     modifychart1();
     modifychart2();
     modifychart3();
+
+    liveButton.IsCheckedChanged += (s, e) => SetLive(liveButton.IsChecked == true);
+    Surface1.AfterDrawValues += (s, g) => liveRepaints++;
+  }
+
+  private void SetLive(bool on)
+  {
+    live = on;
+    liveButton.Content = on ? "Stop live data" : "Start live data";
+    liveText.Text = "";
+    // Looking for the point under the mouse is slow when the data has just changed
+    marksTip1.Active = !on;
+
+    if (on)
+    {
+      // Keep the new values in the range of the sample values
+      liveMiddle = (Surface1.YValues.Maximum + Surface1.YValues.Minimum) / 2;
+      liveHeight = (Surface1.YValues.Maximum - Surface1.YValues.Minimum) / 2;
+      liveRepaints = 0;
+      liveClock.Restart();
+      NextFrame();
+    }
+  }
+
+  private void NextFrame()
+  {
+    if (!liveWaiting && TopLevel.GetTopLevel(this) is TopLevel top)
+    {
+      liveWaiting = true;
+      top.RequestAnimationFrame(_ =>
+      {
+        liveWaiting = false;
+        if (live)
+        {
+          UpdateValues();
+          NextFrame();
+        }
+      });
+    }
+  }
+
+  private void UpdateValues()
+  {
+    if (TopLevel.GetTopLevel(chart1) == null)
+    {
+      return; // another tab is showing
+    }
+
+    // A moving wave. The grid has X and Z values from 1 to size, so one sine and cosine per grid line is enough
+    livePhase += 0.1;
+    int size = Surface1.NumXValues;
+    double[] waveX = new double[size + 1], waveZ = new double[size + 1];
+    for (int i = 0; i <= size; i++)
+    {
+      waveX[i] = Math.Sin(i * 3 * Math.PI / size + livePhase) * liveHeight;
+      waveZ[i] = Math.Cos(i * 3 * Math.PI / size + livePhase * 0.5);
+    }
+
+    double[] x = Surface1.XValues.Value, y = Surface1.YValues.Value, z = Surface1.ZValues.Value;
+    for (int i = 0; i < Surface1.Count; i++)
+    {
+      y[i] = liveMiddle + waveX[(int)x[i]] * waveZ[(int)z[i]];
+    }
+    Surface1.YValues.Modified = true; // the values were changed directly in the array
+    chart1.InvalidateVisual();
+
+    double seconds = liveClock.Elapsed.TotalSeconds;
+    if (seconds >= 1)
+    {
+      liveText.Text = $"{liveRepaints / seconds:0} repaints per second";
+      liveRepaints = 0;
+      liveClock.Restart();
+    }
   }
 
   public void modifychart1()
@@ -44,11 +126,35 @@ public partial class MainView : UserControl
       UseColorRange = false,
       UsePalette = true,
       Transparency = 70,
+      UseGpu = true,
     };
 
     Surface1.Pen.Visible = false;
 
-    Surface1.FillSampleValues(400);
+    Surface1.CellReduction = 0;
+
+    Surface1.FillSampleValues(1000);
+
+    Steema.TeeChart.Tools.LegendPalette legendPalette1;
+    legendPalette1 = new Steema.TeeChart.Tools.LegendPalette();
+    chart1.Tools.Add(legendPalette1);
+    legendPalette1.Series = Surface1;
+    legendPalette1.SeriesIndex = 0;
+    // Labels on one side only, which leaves more room for the colour strip
+    legendPalette1.Axis = Steema.TeeChart.Tools.LegendPaletteAxis.laDefault;
+    // Hides the lines between colours. Pen.Visible = false overlaps the colours, which shows on a transparent series
+    legendPalette1.Pen.Color = Color.Transparent;
+
+    marksTip1 = new Steema.TeeChart.Tools.MarksTip();
+    chart1.Tools.Add(marksTip1);
+    marksTip1.Series = Surface1;
+    marksTip1.SeriesIndex = 0;
+           
+    Steema.TeeChart.Themes.BlackIsBackTheme blth = new Steema.TeeChart.Themes.BlackIsBackTheme();
+    blth.Apply(chart1.Chart);
+    Surface1.Brush.Transparency = 50;
+
+    chart1.Axes.Depth.Increment = 200;
 
     Steema.TeeChart.Tools.Rotate rotate = new Steema.TeeChart.Tools.Rotate(chart1.Chart);
 

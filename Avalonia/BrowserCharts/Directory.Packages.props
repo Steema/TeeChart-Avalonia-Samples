@@ -15,7 +15,7 @@
     <PackageVersion Include="Avalonia.Android" Version="12.2.1" />
     <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageVersion Include="Steema.TeeChart.NET.Avalonia" Version="6.2026.12.14" />
+    <PackageVersion Include="Steema.TeeChart.NET.Avalonia" Version="6.2026.12.17" />
     <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
   </ItemGroup>
 </Project>

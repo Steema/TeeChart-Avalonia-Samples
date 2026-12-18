@@ -12,12 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- TeeChart creates some objects by reflection: keep its assemblies whole when publishing (trimming) -->
-    <TrimmerRootAssembly Include="TeeChart" />
-    <TrimmerRootAssembly Include="TeeChart.Avalonia" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\BrowserCharts\BrowserCharts.csproj" />
   </ItemGroup>
 
